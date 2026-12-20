@@ -479,11 +479,6 @@ a:hover {
   text-align: center;
 }
 
-.not-found .card__banner {
-  height: 12px;
-  padding: 0;
-}
-
 .not-found__body {
   padding: 40px 24px;
 }
