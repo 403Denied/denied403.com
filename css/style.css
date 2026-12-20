@@ -190,10 +190,33 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 2px 0 6px;
+  margin: 2px 0 0;
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.85rem;
+}
+
+.profile__time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.profile__time svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.profile__clock {
+  color: var(--text);
 }
 
 .typed::after {
@@ -236,6 +259,14 @@ a:hover {
 
 .profile p {
   margin: 0 0 12px;
+}
+
+.profile__head p {
+  margin-bottom: 0;
+}
+
+.profile__head .profile__time {
+  margin-top: 2px;
 }
 
 .socials {

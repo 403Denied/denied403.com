@@ -1,5 +1,26 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
+const timeEl = document.querySelector('.profile__time');
+
+if (timeEl) {
+  const timeZone = timeEl.dataset.timezone;
+  const clock = timeEl.querySelector('.profile__clock');
+  const zone = timeEl.querySelector('.profile__zone');
+
+  const timeFormat = new Intl.DateTimeFormat('en-US', { timeZone, hour: 'numeric', minute: '2-digit' });
+  const zoneFormat = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'short' });
+
+  const updateClock = () => {
+    const now = new Date();
+    clock.textContent = timeFormat.format(now);
+    const zoneName = zoneFormat.formatToParts(now).find((p) => p.type === 'timeZoneName').value;
+    zone.textContent = `local time (${zoneName})`;
+  };
+
+  updateClock();
+  setInterval(updateClock, 1000);
+}
+
 const typed = document.querySelector('.typed');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
